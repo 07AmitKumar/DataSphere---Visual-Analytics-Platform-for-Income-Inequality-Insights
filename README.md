@@ -1,4 +1,5 @@
 # 🌐 DataSphere — Global Analytical Framework
+[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-DataSphere-c9a84c?style=for-the-badge)](https://datasphere---visual-analytics-platform-for-income-inequality.streamlit.app/)
 
 > A high-performance socio-economic analytics platform that transforms 54 years of global poverty, inequality, and labor data into interactive intelligence.
 
