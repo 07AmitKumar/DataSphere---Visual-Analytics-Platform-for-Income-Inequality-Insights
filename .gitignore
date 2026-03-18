@@ -1,0 +1,64 @@
+# ── ENVIRONMENT & SECRETS ──────────────────────────────────────────────────
+.env
+.env.local
+.env.production
+*.env
+
+# ── VIRTUAL ENVIRONMENT ─────────────────────────────────────────────────────
+.venv/
+venv/
+ENV/
+env/
+
+# ── PYTHON CACHE ────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# ── DATABASE FILES ──────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+utils/users.db
+database.db
+
+# ── STREAMLIT ───────────────────────────────────────────────────────────────
+.streamlit/secrets.toml
+
+# ── VS CODE / IDE ────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ── OS FILES ────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── LOGS ────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── NODE (if any frontend tooling) ──────────────────────────────────────────
+node_modules/
+npm-debug.log*
+
+# ── BUILD / DIST ─────────────────────────────────────────────────────────────
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# ── JUPYTER ─────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── REPORTS (optional — remove this if you want PDFs on GitHub) ─────────────
+# reports/

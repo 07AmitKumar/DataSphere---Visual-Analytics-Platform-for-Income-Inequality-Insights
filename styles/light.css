@@ -1,0 +1,20 @@
+/* Light Theme Variables */
+:root {
+  --bg: #f9fafb;
+  --card-bg: #ffffff;
+
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #94a3b8;
+
+  --border: #e5e7eb;
+  --glass-border: rgba(15, 23, 42, 0.1);
+
+  --accent: #c9a84c;
+  --accent-bright: #b8973b;
+  
+  --input-bg: #ffffff;
+  
+  --emerald: #059669;
+  --rose: #e11d48;
+}

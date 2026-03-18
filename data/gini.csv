@@ -1,0 +1,11 @@
+Country,Year,GiniIndex,IncomeGroup,Region
+India,2020,35.7,Lower-middle,South Asia
+Nigeria,2020,43.0,Lower-middle,Sub-Saharan Africa
+Brazil,2020,53.4,Upper-middle,Latin America
+China,2020,38.5,Upper-middle,East Asia
+USA,2020,39.7,High,North America
+Sweden,2020,27.6,High,Europe
+South Africa,2020,63.0,Upper-middle,Sub-Saharan Africa
+Germany,2020,31.7,High,Europe
+Mexico,2020,45.4,Upper-middle,Latin America
+Colombia,2020,51.3,Upper-middle,Latin America

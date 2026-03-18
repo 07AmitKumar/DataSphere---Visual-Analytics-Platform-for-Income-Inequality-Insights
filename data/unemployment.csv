@@ -1,0 +1,11 @@
+Country,Year,UnemploymentRate_pct,Region,IncomeGroup
+India,2020,8.0,South Asia,Lower-middle
+Nigeria,2020,4.3,Sub-Saharan Africa,Lower-middle
+Brazil,2020,13.5,Latin America,Upper-middle
+China,2020,5.6,East Asia,Upper-middle
+USA,2020,8.1,North America,High
+South Africa,2020,29.2,Sub-Saharan Africa,Upper-middle
+Germany,2020,3.8,Europe,High
+Nauru,2020,14.8,Pacific,High
+Spain,2020,15.5,Europe,High
+Greece,2020,16.3,Europe,High

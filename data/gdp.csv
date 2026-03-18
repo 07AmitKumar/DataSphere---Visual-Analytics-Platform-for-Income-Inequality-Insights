@@ -1,0 +1,11 @@
+Country,Year,GDP_per_capita_USD,GrowthRate_pct,IncomeGroup,Region
+India,2020,1900,4.0,Lower-middle,South Asia
+Nigeria,2020,2065,-1.8,Lower-middle,Sub-Saharan Africa
+Brazil,2020,6797,-4.1,Upper-middle,Latin America
+China,2020,10500,2.3,Upper-middle,East Asia
+USA,2020,63543,-3.4,High,North America
+Germany,2020,45724,-4.6,High,Europe
+Ethiopia,2020,936,6.1,Low,Sub-Saharan Africa
+Japan,2020,40113,-4.1,High,East Asia
+South Africa,2020,5091,-6.4,Upper-middle,Sub-Saharan Africa
+Mexico,2020,8329,-8.2,Upper-middle,Latin America
