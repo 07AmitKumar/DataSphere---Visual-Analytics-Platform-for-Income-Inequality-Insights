@@ -1,15 +1,21 @@
 import os
 import sqlite3
-import pandas as pd
+import streamlit as st
 from groq import Groq
 from dotenv import load_dotenv
 
 from utils.context import DASHBOARD_CONTEXT
 
-load_dotenv()
+# ── API Key: works both locally (.env) and on Streamlit Cloud (secrets) ──────
+def get_api_key():
+    try:
+        return st.secrets["GROQ_API_KEY"]
+    except:
+        load_dotenv()
+        return os.getenv("GROQ_API_KEY")
 
 # Initialize Groq client
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+client = Groq(api_key=get_api_key())
 
 def get_data_context():
     """
@@ -42,8 +48,8 @@ def get_data_context():
                                 rows = cursor.fetchall()
                                 if rows:
                                     context += f"  Sample Data: {str(rows)}\n"
-                                    
-                            except: pass
+                            except:
+                                pass
                 conn.close()
             except Exception as e:
                 context += f"Error reading {path}: {str(e)}\n"
@@ -68,7 +74,6 @@ def get_chat_response(user_input, chat_history=[], page_context="unknown"):
     # Add history
     for chat in chat_history:
         messages.append({"role": "user", "content": chat["user"]})
-        # Strip typing dots if they somehow persisted
         bot_msg = chat["bot"]
         if "typing-dots" not in bot_msg:
             messages.append({"role": "assistant", "content": bot_msg})
@@ -86,5 +91,5 @@ def get_chat_response(user_input, chat_history=[], page_context="unknown"):
         return response.choices[0].message.content
     except Exception as e:
         if "api_key" in str(e).lower():
-            return "GROQ API Key missing or invalid. Please check your .env file."
-        return f"Service interruption: {str(e)}"
+            return "⚠️ GROQ API Key missing or invalid. Please check your .env file or Streamlit secrets."
+        return f"⚠️ Service interruption: {str(e)}"
