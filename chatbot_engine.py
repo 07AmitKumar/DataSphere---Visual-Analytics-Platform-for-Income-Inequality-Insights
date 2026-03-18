@@ -8,14 +8,23 @@ from utils.context import DASHBOARD_CONTEXT
 
 # ── API Key: works both locally (.env) and on Streamlit Cloud (secrets) ──────
 def get_api_key():
+    # Try Streamlit secrets first (Streamlit Cloud)
     try:
-        return st.secrets["GROQ_API_KEY"]
+        key = st.secrets.get("GROQ_API_KEY", None)
+        if key:
+            return key
     except:
-        load_dotenv()
-        return os.getenv("GROQ_API_KEY")
+        pass
+    # Fallback to .env (local development)
+    load_dotenv()
+    return os.getenv("GROQ_API_KEY")
 
-# Initialize Groq client
-client = Groq(api_key=get_api_key())
+# ── Get Groq client lazily (only when needed, not at import time) ─────────────
+def get_client():
+    api_key = get_api_key()
+    if not api_key:
+        raise ValueError("GROQ_API_KEY not found in Streamlit secrets or .env file.")
+    return Groq(api_key=api_key)
 
 def get_data_context():
     """
@@ -29,19 +38,16 @@ def get_data_context():
             try:
                 conn = sqlite3.connect(path)
                 cursor = conn.cursor()
-                # Get table names
                 cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
                 tables = [t[0] for t in cursor.fetchall() if not t[0].startswith('sqlite_')]
                 
                 if tables:
                     context += f"Database {os.path.basename(path)} contains these tables:\n"
                     for table in tables:
-                        # Get column information for each table
                         cursor.execute(f"PRAGMA table_info({table});")
                         columns = [col[1] for col in cursor.fetchall()]
                         context += f"- {table}: Columns ({', '.join(columns)})\n"
                         
-                        # Add a quick sample if it's a data table
                         if table.lower() in ["gini_index", "poverty_data", "unemployment", "dashboards"]:
                             try:
                                 cursor.execute(f"SELECT * FROM {table} LIMIT 3;")
@@ -82,6 +88,8 @@ def get_chat_response(user_input, chat_history=[], page_context="unknown"):
     messages.append({"role": "user", "content": user_input})
     
     try:
+        # ── Client created here, inside the function, never at import time ──
+        client = get_client()
         response = client.chat.completions.create(
             model="llama-3.3-70b-versatile",
             messages=messages,
@@ -89,7 +97,9 @@ def get_chat_response(user_input, chat_history=[], page_context="unknown"):
             max_tokens=800
         )
         return response.choices[0].message.content
+    except ValueError as e:
+        return f"⚠️ Configuration error: {str(e)}"
     except Exception as e:
         if "api_key" in str(e).lower():
-            return "⚠️ GROQ API Key missing or invalid. Please check your .env file or Streamlit secrets."
+            return "⚠️ GROQ API Key missing or invalid. Please check your Streamlit secrets."
         return f"⚠️ Service interruption: {str(e)}"
